@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCart } from '@/context/CartContext'
 import { useToast } from '@/components/ui/Toast'
@@ -50,6 +51,94 @@ const trustBadges = [
   { icon: '🚚', titleEn: 'All India Delivery', titleTa: 'அனைத்து இந்தியா டெலிவரி' },
 ]
 
+const HERO_IMAGE = '/images/nattu-sakkarai-hero.jpg'
+const HERITAGE_IMAGE = '/images/family-heritage.jpg'
+
+function resolveProductImage(imagesJson: string): string {
+  try {
+    const parsed = JSON.parse(imagesJson || '[]')
+    const first = Array.isArray(parsed) ? parsed[0] : ''
+    if (!first || first === '/images/jaggery-1.jpg' || first === '/images/jaggery-2.jpg' || first === '/images/placeholder.jpg') {
+      return HERO_IMAGE
+    }
+    return first
+  } catch {
+    return HERO_IMAGE
+  }
+}
+
+/**
+ * Authentic NKC-mural style Panai Maram (palmyra tree) silhouette with spiky fan clusters
+ * and sky gaps inside the crown rather than simple geometric triangles.
+ */
+function NkcPalmyraTree({ className, flip = false }: { className: string; flip?: boolean }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 240 310"
+      aria-hidden="true"
+    >
+      <g transform={flip ? 'translate(240,0) scale(-1,1)' : undefined}>
+        {/* Organic curved palmyra trunk with root flare and fibrous collar */}
+        <path
+          d="M106,305 C109,242 114,176 121,116 L130,116 C125,176 123,242 126,305 Z"
+          fill="#df802c"
+        />
+        <path d="M112,126 L120,112 L126,128 L131,114 L134,126 Z" fill="#df802c" />
+
+        {/* Dense spiky palmyra fan crown with natural sky cutouts */}
+        <g fill="#df802c" transform="translate(124,104)">
+          <circle cx="0" cy="-2" r="30" />
+          {/* Top-left spiky lobe */}
+          <path d="M-8,-14 L-40,-62 L-28,-54 L-36,-72 L-20,-56 L-22,-76 L-10,-56 L-6,-78 L4,-56 L14,-74 L14,-52 L28,-66 L20,-44 L0,-10 Z" />
+          {/* Top-right spiky lobe */}
+          <path d="M10,-12 L30,-58 L36,-44 L50,-60 L44,-40 L62,-50 L50,-32 L70,-38 L54,-18 L74,-18 L52,-4 L14,4 Z" />
+          {/* Mid-left outward fan */}
+          <path d="M-12,-4 L-58,-28 L-48,-16 L-72,-22 L-52,-6 L-76,-6 L-54,4 L-74,16 L-48,14 L-62,26 L-16,10 Z" />
+          {/* Lower-left drooping palm cluster */}
+          <path d="M-10,6 L-64,20 L-48,26 L-72,38 L-46,38 L-66,54 L-38,46 L-52,64 L-26,50 L-32,70 L-14,50 L-12,68 L0,42 L4,14 Z" />
+          {/* Mid-right fan */}
+          <path d="M14,0 L62,-6 L50,4 L74,6 L52,16 L72,24 L46,24 L62,38 L34,30 L12,14 Z" />
+          {/* Lower-right drooping palm cluster */}
+          <path d="M8,12 L54,30 L40,36 L60,50 L34,48 L48,66 L22,54 L30,72 L12,52 L10,68 L0,40 Z" />
+          {/* Sky-gap cutouts inside crown */}
+          <polygon points="-26,-24 -14,-19 -21,-12" fill="#16110e" />
+          <polygon points="18,-30 30,-23 21,-18" fill="#16110e" />
+          <polygon points="12,-6 27,-4 16,3" fill="#16110e" />
+          <polygon points="-15,19 -4,25 -13,30" fill="#16110e" />
+          <polygon points="16,18 27,22 18,28" fill="#16110e" />
+        </g>
+      </g>
+    </svg>
+  )
+}
+
+/**
+ * Spiky mini-palm / bush horizon strip matching the lower border of the NKC wall mural.
+ */
+function NkcHorizonSilhouettes() {
+  const miniPalms = [48, 125, 205, 285, 365, 455, 545, 650, 745, 840, 930, 1025, 1125]
+  return (
+    <svg
+      className="absolute bottom-0 left-0 w-full h-32 sm:h-44 pointer-events-none"
+      preserveAspectRatio="none"
+      viewBox="0 0 1200 180"
+      aria-hidden="true"
+    >
+      <path d="M0,126 Q300,104 600,122 T1200,114 L1200,180 L0,180 Z" fill="#df802c" opacity="0.94" />
+      {miniPalms.map((x, idx) => {
+        const y = idx % 2 === 0 ? 114 : 119
+        return (
+          <g key={x} fill="#df802c" opacity="0.94" transform={`translate(${x},${y})`}>
+            <rect x="-3" y="-6" width="6" height="22" />
+            <path d="M0,-8 L-18,-18 L-11,-12 L-22,-10 L-10,-6 L-20,0 L-6,-2 L0,-18 L8,-2 L20,0 L10,-6 L22,-10 L11,-12 L18,-18 Z" />
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
 export default function HomePage() {
   const { lang, t } = useLanguage()
   const { addItem } = useCart()
@@ -77,7 +166,7 @@ export default function HomePage() {
       variantNameEn: variant.nameEn,
       variantNameTa: variant.nameTa,
       price: variant.price,
-      image: JSON.parse(product.images || '[]')[0] || '/images/placeholder.jpg',
+      image: resolveProductImage(product.images),
       maxStock: variant.stock,
     })
     showToast(lang === 'en' ? 'Added to cart!' : 'கூடையில் சேர்க்கப்பட்டது!')
@@ -87,136 +176,127 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* NKC-Inspired Heritage Hero Section (Matte Black + Rich Jaggery Orange + Palmyra Trees) */}
+      {/* NKC-Inspired Heritage Hero Section (Matte Black + Rich Jaggery Orange + Authentic Palmyra Trees + Hero Image) */}
       <section
-        className="relative overflow-hidden text-amber-50"
+        className="relative overflow-hidden text-amber-50 min-h-[calc(97vh-68px)] flex items-center"
         style={{
-          background: 'linear-gradient(180deg, #120f0d 0%, #191411 72%, #d97a28 100%)',
+          background: 'linear-gradient(180deg, #120f0d 0%, #191411 74%, #d97a28 100%)',
         }}
       >
-        {/* Bottom Orange Horizon + Tree-line Silhouettes */}
-        <svg
-          className="absolute bottom-0 left-0 w-full h-32 sm:h-44 pointer-events-none"
-          preserveAspectRatio="none"
-          viewBox="0 0 1200 180"
-        >
-          <path d="M0,125 Q300,105 600,122 T1200,115 L1200,180 L0,180 Z" fill="#df802c" opacity="0.92" />
-          <g fill="#df802c" opacity="0.92">
-            <circle cx="55" cy="116" r="18" /><circle cx="75" cy="120" r="14" />
-            <circle cx="135" cy="112" r="20" /><circle cx="158" cy="118" r="13" />
-            <circle cx="220" cy="114" r="16" /><circle cx="242" cy="116" r="18" />
-            <circle cx="310" cy="110" r="19" /><circle cx="332" cy="116" r="14" />
-            <circle cx="400" cy="114" r="17" /><circle cx="425" cy="118" r="15" />
-            <circle cx="495" cy="112" r="20" /><circle cx="520" cy="118" r="14" />
-            <circle cx="670" cy="114" r="18" /><circle cx="695" cy="118" r="15" />
-            <circle cx="765" cy="110" r="20" /><circle cx="790" cy="116" r="14" />
-            <circle cx="860" cy="113" r="17" /><circle cx="885" cy="117" r="15" />
-            <circle cx="955" cy="110" r="19" /><circle cx="980" cy="116" r="14" />
-            <circle cx="1050" cy="112" r="18" /><circle cx="1075" cy="117" r="14" />
-            <circle cx="1145" cy="111" r="19" />
-          </g>
-        </svg>
+        <NkcHorizonSilhouettes />
 
-        {/* Left Panai Maram (Palmyra Tree Silhouette) */}
-        <svg className="absolute bottom-6 -left-10 sm:left-2 w-44 sm:w-60 h-60 sm:h-76 pointer-events-none opacity-90" viewBox="0 0 200 260">
-          <path d="M94,250 Q98,165 102,95 L110,95 Q106,165 108,250 Z" fill="#df802c" />
-          <g fill="#df802c" transform="translate(105,88)">
-            <path d="M0,0 L-58,-18 L-48,-5 L-64,6 L-36,8 L-52,24 L-18,14 L-26,34 L-4,16 L0,0 Z" />
-            <path d="M0,0 L-42,-44 L-24,-34 L-28,-56 L-10,-36 L0,-60 L12,-36 L28,-54 L24,-32 L46,-42 L0,0 Z" />
-            <path d="M0,0 L56,-20 L46,-6 L64,5 L36,9 L54,24 L20,15 L28,34 L5,16 L0,0 Z" />
-          </g>
-        </svg>
+        {/* Left, Center-Right & Right Authentic NKC Panai Maram Silhouettes */}
+        <NkcPalmyraTree className="absolute bottom-6 -left-12 sm:left-0 w-48 sm:w-72 h-64 sm:h-[390px] pointer-events-none opacity-85" />
+        <NkcPalmyraTree className="hidden lg:block absolute bottom-8 left-[54%] -translate-x-1/2 w-64 h-[340px] pointer-events-none opacity-45" />
+        <NkcPalmyraTree className="absolute bottom-6 -right-10 sm:right-2 w-48 sm:w-72 h-64 sm:h-[390px] pointer-events-none opacity-85" flip />
 
-        {/* Right Panai Maram (Palmyra Tree Silhouette) */}
-        <svg className="absolute bottom-8 -right-8 sm:right-8 w-44 sm:w-60 h-64 sm:h-80 pointer-events-none opacity-85" viewBox="0 0 200 260">
-          <path d="M95,250 Q90,165 96,92 L105,92 Q100,165 108,250 Z" fill="#df802c" />
-          <g fill="#df802c" transform="translate(100,85)">
-            <path d="M0,0 L-60,-16 L-48,-4 L-65,8 L-36,10 L-52,26 L-18,15 L-26,35 L-4,16 L0,0 Z" />
-            <path d="M0,0 L-44,-46 L-24,-34 L-28,-58 L-10,-38 L0,-62 L12,-38 L30,-56 L24,-32 L48,-44 L0,0 Z" />
-            <path d="M0,0 L58,-18 L46,-5 L64,7 L36,10 L54,26 L20,16 L28,35 L5,16 L0,0 Z" />
-          </g>
-        </svg>
-
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-14 sm:pb-16">
-          {/* Heritage Title Block */}
-          <div className="text-center mb-8 sm:mb-10 animate-fade-in">
-            <p className="text-xs sm:text-sm font-semibold text-[#e88934] tracking-wide">
-              — ❖ &ldquo;தமிழரின் பாரம்பரியம் நிறைந்த சுவை&rdquo; ❖ —
-            </p>
-            <p className="mt-1.5 text-lg sm:text-2xl font-extrabold text-[#f7a44c]">
-              {lang === 'en' ? 'உணவே மருந்து • Food is Medicine' : 'உணவே மருந்து'}
-            </p>
-            <h1 className="mt-2 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
-              MUKIFOOD <span className="text-[#e88934]">NATTU SAKKARAI</span>
-            </h1>
-            <p className="mt-3 text-sm sm:text-base text-amber-100/90 max-w-2xl mx-auto leading-relaxed">
-              {lang === 'en'
-                ? '100% Pure Cane Jaggery Powder — no food additives, no preservatives, slow-cooked in traditional iron pans.'
-                : 'உணவு சேர்க்கைகள் மற்றும் ரசாயனம் இல்லாமல், பாரம்பரிய முறையில் சுத்தமாக தயாரிக்கப்படும் 100% இயற்கை நாட்டு சர்க்கரை.'}
-            </p>
-          </div>
-
-          {/* Action Bar (Shop Now + Order on WhatsApp + Chat with us) */}
-          <div className="mt-7 max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e0822d] hover:bg-[#f0933b] text-stone-950 font-extrabold text-sm shadow-lg transition-all"
-            >
-              {t('shopNow')} →
-            </Link>
-
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=Hi!%20I%20want%20to%20order%20Nattu%20Sakkarai%20from%20MUKIFOOD`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition-all"
-            >
-              <span>📱</span>
-              <span>{lang === 'en' ? 'Order on WhatsApp' : 'WhatsApp-ல் ஆர்டர் செய்ய'}</span>
-            </a>
-
-            <button
-              onClick={() => setChatOpen(!chatOpen)}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1b1512]/90 hover:bg-[#2b2019] border border-[#e0822d]/60 text-[#f7a44c] font-bold text-sm shadow-lg transition-all"
-            >
-              <span>💬</span>
-              <span>{lang === 'en' ? 'Chat with us' : 'உதவிக்கு பேச'}</span>
-            </button>
-          </div>
-
-          {/* Inline Quick-Help Box below the buttons when Chat is clicked */}
-          {chatOpen && (
-            <div className="mt-4 max-w-lg mx-auto bg-white text-stone-800 rounded-2xl shadow-2xl border border-amber-200 p-4 animate-fade-in">
-              <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-full bg-[#e0822d] text-stone-950 flex items-center justify-center text-xs font-extrabold">M</span>
-                  <span className="font-bold text-sm">MUKIFOOD Helper</span>
-                </div>
-                <button onClick={() => setChatOpen(false)} className="text-stone-400 hover:text-stone-700 text-sm font-bold">✕</button>
-              </div>
-              <p className="text-xs sm:text-sm text-stone-600 mt-2.5">
-                {lang === 'en'
-                  ? 'Need help with 500g, 1kg, or 5kg Nattu Sakkarai orders, pincode delivery, or bulk rates?'
-                  : '500 கிராம், 1 கிலோ, 5 கிலோ நாட்டு சர்க்கரை ஆர்டர் அல்லது மொத்த விலை விவரம் தேவையா?'}
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Heritage Copy & Action Bar */}
+            <div className="lg:col-span-7 text-center lg:text-left animate-fade-in">
+              <p className="text-xs sm:text-sm font-semibold text-[#e88934] tracking-wide">
+                — ❖ &ldquo;தமிழரின் பாரம்பரியம் நிறைந்த சுவை&rdquo; ❖ —
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Link href="/track" className="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-950 text-xs font-bold hover:bg-amber-200">
-                  {t('trackOrder')}
+              <p className="mt-1.5 text-lg sm:text-2xl font-extrabold text-[#f7a44c]">
+                {lang === 'en' ? 'உணவே மருந்து • Food is Medicine' : 'உணவே மருந்து'}
+              </p>
+              <h1 className="mt-2 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+                MUKIFOOD <span className="text-[#e88934]">NATTU SAKKARAI</span>
+              </h1>
+              <p className="mt-3 text-sm sm:text-base text-amber-100/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                {lang === 'en'
+                  ? '100% Pure Cane Jaggery Powder — no food additives, no preservatives, slow-cooked in traditional iron pans.'
+                  : 'உணவு சேர்க்கைகள் மற்றும் ரசாயனம் இல்லாமல், பாரம்பரிய முறையில் சுத்தமாக தயாரிக்கப்படும் 100% இயற்கை நாட்டு சர்க்கரை.'}
+              </p>
+
+              {/* Action Bar (Shop Now + Order on WhatsApp + Chat with us) */}
+              <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#e0822d] hover:bg-[#f0933b] text-stone-950 font-extrabold text-sm shadow-lg transition-all"
+                >
+                  {t('shopNow')} →
                 </Link>
-                <Link href="/wholesale" className="px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-800 text-xs font-bold hover:bg-stone-200">
-                  {t('wholesale')}
-                </Link>
+
                 <a
-                  href={`https://wa.me/${whatsappNumber}`}
+                  href={`https://wa.me/${whatsappNumber}?text=Hi!%20I%20want%20to%20order%20Nattu%20Sakkarai%20from%20MUKIFOOD`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition-all"
                 >
-                  WhatsApp Support
+                  <span>📱</span>
+                  <span>{lang === 'en' ? 'Order on WhatsApp' : 'WhatsApp-ல் ஆர்டர் செய்ய'}</span>
                 </a>
+
+                <button
+                  onClick={() => setChatOpen(!chatOpen)}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1b1512]/90 hover:bg-[#2b2019] border border-[#e0822d]/60 text-[#f7a44c] font-bold text-sm shadow-lg transition-all"
+                >
+                  <span>💬</span>
+                  <span>{lang === 'en' ? 'Chat with us' : 'உதவிக்கு பேச'}</span>
+                </button>
+              </div>
+
+              {/* Inline Quick-Help Box below the buttons when Chat is clicked */}
+              {chatOpen && (
+                <div className="mt-4 max-w-lg mx-auto lg:mx-0 bg-white text-stone-800 rounded-2xl shadow-2xl border border-amber-200 p-4 text-left animate-fade-in">
+                  <div className="flex items-center justify-between pb-2 border-b border-stone-100">
+                    <div className="flex items-center gap-2">
+                      <span className="w-7 h-7 rounded-full bg-[#e0822d] text-stone-950 flex items-center justify-center text-xs font-extrabold">M</span>
+                      <span className="font-bold text-sm">MUKIFOOD Helper</span>
+                    </div>
+                    <button onClick={() => setChatOpen(false)} className="text-stone-400 hover:text-stone-700 text-sm font-bold">✕</button>
+                  </div>
+                  <p className="text-xs sm:text-sm text-stone-600 mt-2.5">
+                    {lang === 'en'
+                      ? 'Need help with 250g, 500g, or 1kg Nattu Sakkarai orders, pincode delivery, or bulk rates?'
+                      : '250 கிராம், 500 கிராம், 1 கிலோ நாட்டு சர்க்கரை ஆர்டர் அல்லது மொத்த விலை விவரம் தேவையா?'}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Link href="/track" className="px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-950 text-xs font-bold hover:bg-amber-200">
+                      {t('trackOrder')}
+                    </Link>
+                    <Link href="/wholesale" className="px-3.5 py-1.5 rounded-full bg-stone-100 text-stone-800 text-xs font-bold hover:bg-stone-200">
+                      {t('wholesale')}
+                    </Link>
+                    <a
+                      href={`https://wa.me/${whatsappNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500"
+                    >
+                      WhatsApp Support
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Right Showcase Image: Authentic Nattu Sakkarai Bowl & Fresh Sugarcane */}
+            <div className="lg:col-span-5 animate-slide-up">
+              <div className="relative mx-auto max-w-md lg:max-w-none rounded-3xl overflow-hidden border-2 border-[#e0822d]/60 bg-[#1b1512] shadow-2xl">
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    src={HERO_IMAGE}
+                    alt={lang === 'en' ? 'Pure traditional Tamil Nadu Nattu Sakkarai in a clay bowl with fresh sugarcane' : 'பாரம்பரிய தமிழ்நாடு தூய நாட்டு சர்க்கரை மற்றும் கரும்பு'}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14110f]/80 via-transparent to-transparent" />
+                </div>
+                <div className="px-4 py-3 flex items-center justify-between gap-2 bg-[#1b1512] border-t border-[#e0822d]/30">
+                  <span className="text-xs font-bold text-[#f7a44c]">
+                    🌿 {lang === 'en' ? '100% Unrefined Cane Jaggery' : '100% சுத்தமான நாட்டு சர்க்கரை'}
+                  </span>
+                  <Link href="/products" className="text-xs font-extrabold text-white hover:text-[#f7a44c] transition-colors">
+                    {lang === 'en' ? 'View Packs →' : 'பார்க்க →'}
+                  </Link>
+                </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -312,12 +392,17 @@ export default function HomePage() {
               {products.map(product => {
                 const minPrice = Math.min(...product.variants.map(v => v.price))
                 const hasStock = product.variants.some(v => v.stock > 0)
+                const imgSrc = resolveProductImage(product.images)
                 return (
-                  <div key={product.id} className="product-card">
-                    <Link href={`/products/${product.slug}`}>
-                      <div className="h-48 bg-gradient-to-br from-jaggery-100 to-cream-100 flex items-center justify-center text-6xl">
-                        🫕
-                      </div>
+                  <div key={product.id} className="product-card group overflow-hidden">
+                    <Link href={`/products/${product.slug}`} className="block relative h-52 bg-jaggery-950 overflow-hidden">
+                      <Image
+                        src={imgSrc}
+                        alt={lang === 'en' ? product.nameEn : product.nameTa}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
                     </Link>
                     <div className="p-6">
                       <span className="text-xs font-medium text-jaggery-600 bg-jaggery-50 px-2 py-1 rounded-full">
@@ -425,10 +510,21 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-            <div className="bg-gradient-to-br from-jaggery-100 to-cream-100 rounded-3xl p-8 flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-9xl mb-4">👨‍👩‍👧‍👦</div>
-                <p className="text-lg font-medium text-earth-700">{lang === 'en' ? 'A Family Tradition' : 'ஒரு குடும்ப பாரம்பரியம்'}</p>
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#e0822d]/40 bg-[#1b1512]">
+              <div className="relative aspect-[4/3] w-full">
+                <Image
+                  src={HERITAGE_IMAGE}
+                  alt={lang === 'en' ? 'Traditional South Indian wood-fire sugarcane boiling in an iron kopparai' : 'பாரம்பரிய விறகு அடுப்பு இரும்பு கொப்பரையில் கரும்பு சாறு காய்ச்சும் முறை'}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#14110f]/85 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-amber-50">
+                  <p className="text-sm sm:text-base font-bold text-[#f7a44c]">
+                    {lang === 'en' ? '🔥 A Family Tradition — Wood-Fire Kopparai' : '🔥 ஒரு குடும்ப பாரம்பரியம் — விறகு அடுப்பு தயாரிப்பு'}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
