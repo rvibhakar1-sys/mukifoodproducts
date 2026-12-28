@@ -130,26 +130,6 @@ export default function ProductsPage() {
         </g>
       </svg>
 
-      {/* Single Curved & Leaning Full Panai Maram (Valainthu Saintha Panai Maram) */}
-      <svg
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 w-96 sm:w-[560px] h-96 sm:h-[540px] pointer-events-none opacity-50"
-        viewBox="0 0 320 340"
-      >
-        {/* Gracefully curved & leaning trunk */}
-        <path
-          d="M118,335 C122,265 138,200 162,138 C172,112 182,95 190,84 L199,88 C191,100 182,118 173,144 C150,206 136,268 134,335 Z"
-          fill="#df802c"
-        />
-        {/* Full Palmyra (Panai Maram) fan-shaped crown */}
-        <g fill="#df802c" transform="translate(194,84) rotate(10)">
-          {/* Upper & side radiating fan fronds */}
-          <path d="M0,0 L-22,-58 L-10,-42 L-2,-68 L8,-42 L22,-64 L24,-38 L46,-54 L36,-28 L66,-36 L44,-14 L74,-12 L46,4 L72,16 L40,18 L58,38 L26,24 L34,50 L10,24 L0,0 Z" />
-          <path d="M0,0 L-44,-46 L-30,-28 L-62,-32 L-40,-12 L-72,-6 L-44,8 L-68,24 L-36,20 L-52,44 L-22,26 L-24,52 L-6,24 L0,0 Z" />
-          {/* Inner dense frond tips */}
-          <circle cx="0" cy="-4" r="14" />
-        </g>
-      </svg>
-
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
         {/* Header */}
         <div className="text-center mb-8">
@@ -215,16 +195,52 @@ export default function ProductsPage() {
             <p className="text-base text-amber-100/80">{t('noResults')}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto pt-16 sm:pt-24">
             {variantCards.map(({ product, variant, idx }) => {
               const isPopular = idx === 1
               return (
-                <div
-                  key={variant.id}
-                  className={`bg-[#1b1512]/90 rounded-2xl p-4 sm:p-5 backdrop-blur-sm flex flex-col justify-between shadow-xl transition-transform hover:-translate-y-1 ${
-                    isPopular ? 'border-2 border-[#f2994a]' : 'border border-[#e0822d]/45'
-                  }`}
-                >
+                <div key={variant.id} className="relative flex flex-col">
+                  {/* Single Curved & Leaning Full Panai Maram rising behind the center (500g) card: ~25% tucked behind card, ~75% leaves above */}
+                  {isPopular && (
+                    <svg
+                      className="hidden sm:block absolute -top-32 left-1/2 -translate-x-1/2 w-80 h-80 pointer-events-none z-0"
+                      viewBox="0 0 320 340"
+                    >
+                      {/* Curved leaning trunk */}
+                      <path
+                        d="M126,335 C130,265 144,200 166,138 C175,114 184,96 192,86 L201,90 C193,102 184,120 176,144 C155,206 142,268 140,335 Z"
+                        fill="#df802c"
+                      />
+                      {/* Authentic NKC Panai Maram crown: rounded fan clusters with fine spiky palm-frond edges */}
+                      <g fill="#df802c" transform="translate(194,88)">
+                        {/* Central dense crown */}
+                        <circle cx="0" cy="0" r="32" />
+                        {/* Top-left fan cluster */}
+                        <path d="M-8,-12 L-38,-56 L-28,-50 L-34,-66 L-20,-52 L-22,-70 L-10,-52 L-8,-72 L2,-52 L12,-68 L12,-48 L24,-62 L18,-42 L0,-10 Z" />
+                        {/* Top-right fan cluster */}
+                        <path d="M8,-10 L26,-54 L32,-42 L44,-56 L40,-38 L56,-48 L46,-30 L64,-36 L50,-18 L68,-18 L48,-4 L12,4 Z" />
+                        {/* Mid-left horizontal cluster */}
+                        <path d="M-12,-4 L-54,-26 L-44,-14 L-66,-20 L-48,-6 L-70,-6 L-50,4 L-68,14 L-44,12 L-56,24 L-14,10 Z" />
+                        {/* Bottom-left wide drooping cluster */}
+                        <path d="M-10,6 L-58,18 L-44,24 L-66,34 L-42,34 L-60,48 L-34,42 L-48,58 L-24,46 L-30,64 L-12,46 L-12,64 L0,40 L4,14 Z" />
+                        {/* Mid-right cluster */}
+                        <path d="M14,0 L56,-6 L46,4 L68,6 L48,14 L66,22 L42,22 L56,34 L32,28 L12,14 Z" />
+                        {/* Bottom-right drooping cluster */}
+                        <path d="M8,12 L48,28 L36,34 L54,46 L30,44 L44,60 L20,50 L28,66 L10,48 L8,64 L0,38 Z" />
+                        {/* Small dark sky-gaps inside the crown (like the NKC mural) */}
+                        <polygon points="-24,-22 -14,-18 -20,-12" fill="#14100d" />
+                        <polygon points="18,-28 28,-22 20,-18" fill="#14100d" />
+                        <polygon points="10,-6 24,-4 14,2" fill="#14100d" />
+                        <polygon points="-14,18 -4,24 -12,28" fill="#14100d" />
+                        <polygon points="14,16 24,20 16,26" fill="#14100d" />
+                      </g>
+                    </svg>
+                  )}
+                  <div
+                    className={`relative z-10 flex-1 bg-[#1b1512] rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xl transition-transform hover:-translate-y-1 ${
+                      isPopular ? 'border-2 border-[#f2994a]' : 'border border-[#e0822d]/45'
+                    }`}
+                  >
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span
@@ -274,6 +290,7 @@ export default function ProductsPage() {
                     ) : (
                       <span className="text-xs text-red-400 font-semibold">{t('outOfStock')}</span>
                     )}
+                  </div>
                   </div>
                 </div>
               )
