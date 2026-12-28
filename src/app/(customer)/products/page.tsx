@@ -130,6 +130,26 @@ export default function ProductsPage() {
         </g>
       </svg>
 
+      {/* Single Curved & Leaning Full Panai Maram (Valainthu Saintha Panai Maram) */}
+      <svg
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 w-96 sm:w-[560px] h-96 sm:h-[540px] pointer-events-none opacity-50"
+        viewBox="0 0 320 340"
+      >
+        {/* Gracefully curved & leaning trunk */}
+        <path
+          d="M118,335 C122,265 138,200 162,138 C172,112 182,95 190,84 L199,88 C191,100 182,118 173,144 C150,206 136,268 134,335 Z"
+          fill="#df802c"
+        />
+        {/* Full Palmyra (Panai Maram) fan-shaped crown */}
+        <g fill="#df802c" transform="translate(194,84) rotate(10)">
+          {/* Upper & side radiating fan fronds */}
+          <path d="M0,0 L-22,-58 L-10,-42 L-2,-68 L8,-42 L22,-64 L24,-38 L46,-54 L36,-28 L66,-36 L44,-14 L74,-12 L46,4 L72,16 L40,18 L58,38 L26,24 L34,50 L10,24 L0,0 Z" />
+          <path d="M0,0 L-44,-46 L-30,-28 L-62,-32 L-40,-12 L-72,-6 L-44,8 L-68,24 L-36,20 L-52,44 L-22,26 L-24,52 L-6,24 L0,0 Z" />
+          {/* Inner dense frond tips */}
+          <circle cx="0" cy="-4" r="14" />
+        </g>
+      </svg>
+
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
         {/* Header */}
         <div className="text-center mb-8">
