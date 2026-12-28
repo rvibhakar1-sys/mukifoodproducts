@@ -50,45 +50,6 @@ const trustBadges = [
   { icon: '🚚', titleEn: 'All India Delivery', titleTa: 'அனைத்து இந்தியா டெலிவரி' },
 ]
 
-const defaultHeroPacks = [
-  {
-    badgeEn: 'Trial Pack',
-    badgeTa: 'சிறிய பேக்',
-    icon: '🍯',
-    packLabel: 'NET 500g POUCH',
-    titleEn: 'Nattu Sakkarai — 500g',
-    titleTa: 'நாட்டு சர்க்கரை — 500 கிராம்',
-    descEn: 'Zip-lock stand-up pouch • 100% Pure',
-    descTa: 'சுத்தமான ஜிப்-லாக் பவுச்',
-    price: 85,
-    popular: false,
-  },
-  {
-    badgeEn: '★ Most Popular',
-    badgeTa: '★ அதிகம் விற்பனை',
-    icon: '🌾',
-    packLabel: 'FAMILY 1 KG POUCH',
-    titleEn: 'Nattu Sakkarai — 1 kg',
-    titleTa: 'நாட்டு சர்க்கரை — 1 கிலோ',
-    descEn: 'Daily coffee, tea & traditional sweets',
-    descTa: 'தினசரி காபி, டீ & இனிப்புகளுக்கு',
-    price: 160,
-    popular: true,
-  },
-  {
-    badgeEn: 'Free Delivery',
-    badgeTa: 'இலவச டெலிவரி',
-    icon: '📦',
-    packLabel: 'VALUE 5 KG PACK',
-    titleEn: 'Nattu Sakkarai — 5 kg',
-    titleTa: 'நாட்டு சர்க்கரை — 5 கிலோ',
-    descEn: 'Best value for families & functions',
-    descTa: 'குடும்பம் & விசேஷங்களுக்கு',
-    price: 750,
-    popular: false,
-  },
-]
-
 export default function HomePage() {
   const { lang, t } = useLanguage()
   const { addItem } = useCart()
@@ -122,7 +83,6 @@ export default function HomePage() {
     showToast(lang === 'en' ? 'Added to cart!' : 'கூடையில் சேர்க்கப்பட்டது!')
   }
 
-  const primaryProduct = products[0]
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP || '919876543210'
 
   return (
@@ -196,109 +156,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Nattu Sakkarai Pack Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto">
-            {primaryProduct && primaryProduct.variants.length > 0
-              ? primaryProduct.variants.slice(0, 3).map((variant, idx) => (
-                  <div
-                    key={variant.id}
-                    className={`bg-[#1b1512]/90 rounded-2xl p-4 sm:p-5 backdrop-blur-sm flex flex-col justify-between shadow-xl transition-transform hover:-translate-y-1 ${
-                      idx === 1 ? 'border-2 border-[#f2994a]' : 'border border-[#e0822d]/45'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                            idx === 1
-                              ? 'bg-[#e0822d] text-stone-950'
-                              : 'bg-[#e0822d]/20 text-[#f7a44c]'
-                          }`}
-                        >
-                          {idx === 1
-                            ? lang === 'en' ? '★ Most Popular' : '★ அதிகம் விற்பனை'
-                            : variant.price >= 500
-                            ? lang === 'en' ? 'Free Delivery' : 'இலவச டெலிவரி'
-                            : lang === 'en' ? '100% Pure' : '100% சுத்தம்'}
-                        </span>
-                        <span className="text-xs text-amber-200/75 font-medium">
-                          {variant.stock > 0 ? (lang === 'en' ? 'In Stock' : 'கையிருப்பில்') : t('outOfStock')}
-                        </span>
-                      </div>
-                      <Link href={`/products/${primaryProduct.slug}`}>
-                        <div className="h-28 rounded-xl bg-gradient-to-br from-[#2e1f16] to-[#140f0c] flex flex-col items-center justify-center border border-[#e0822d]/30 mb-3">
-                          <span className="text-4xl">{idx === 0 ? '🍯' : idx === 1 ? '🌾' : '📦'}</span>
-                          <span className="text-xs font-bold tracking-wider text-[#f7a44c] mt-1.5 uppercase">
-                            {lang === 'en' ? variant.nameEn : variant.nameTa}
-                          </span>
-                        </div>
-                        <h3 className="font-bold text-base text-white hover:text-[#f7a44c] transition-colors">
-                          {lang === 'en' ? primaryProduct.nameEn : primaryProduct.nameTa} — {lang === 'en' ? variant.nameEn : variant.nameTa}
-                        </h3>
-                      </Link>
-                      <p className="text-xs text-amber-100/75 mt-1 line-clamp-2">
-                        {lang === 'en' ? primaryProduct.descriptionEn : primaryProduct.descriptionTa}
-                      </p>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between pt-3 border-t border-[#e0822d]/25">
-                      <span className="font-extrabold text-[#f7a44c] text-lg">{formatPrice(variant.price)}</span>
-                      {variant.stock > 0 ? (
-                        <button
-                          onClick={() => handleAddToCart(primaryProduct, variant)}
-                          className="px-4 py-1.5 rounded-full bg-[#e0822d] hover:bg-[#f0933b] text-stone-950 font-extrabold text-xs transition-all shadow-md"
-                        >
-                          + {t('addToCart')}
-                        </button>
-                      ) : (
-                        <span className="text-xs text-red-400 font-semibold">{t('outOfStock')}</span>
-                      )}
-                    </div>
-                  </div>
-                ))
-              : defaultHeroPacks.map((pack, idx) => (
-                  <div
-                    key={idx}
-                    className={`bg-[#1b1512]/90 rounded-2xl p-4 sm:p-5 backdrop-blur-sm flex flex-col justify-between shadow-xl ${
-                      pack.popular ? 'border-2 border-[#f2994a]' : 'border border-[#e0822d]/45'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span
-                          className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                            pack.popular
-                              ? 'bg-[#e0822d] text-stone-950'
-                              : 'bg-[#e0822d]/20 text-[#f7a44c]'
-                          }`}
-                        >
-                          {lang === 'en' ? pack.badgeEn : pack.badgeTa}
-                        </span>
-                      </div>
-                      <div className="h-28 rounded-xl bg-gradient-to-br from-[#2e1f16] to-[#140f0c] flex flex-col items-center justify-center border border-[#e0822d]/30 mb-3">
-                        <span className="text-4xl">{pack.icon}</span>
-                        <span className="text-xs font-bold tracking-wider text-[#f7a44c] mt-1.5">{pack.packLabel}</span>
-                      </div>
-                      <h3 className="font-bold text-base text-white">
-                        {lang === 'en' ? pack.titleEn : pack.titleTa}
-                      </h3>
-                      <p className="text-xs text-amber-100/75 mt-1">
-                        {lang === 'en' ? pack.descEn : pack.descTa}
-                      </p>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between pt-3 border-t border-[#e0822d]/25">
-                      <span className="font-extrabold text-[#f7a44c] text-lg">₹{pack.price}</span>
-                      <Link
-                        href="/products"
-                        className="px-4 py-1.5 rounded-full bg-[#e0822d] hover:bg-[#f0933b] text-stone-950 font-extrabold text-xs transition-all shadow-md"
-                      >
-                        {t('shopNow')} →
-                      </Link>
-                    </div>
-                  </div>
-                ))}
-          </div>
-
-          {/* Action Bar BELOW the Cards (Chat with us + Order on WhatsApp + Shop All) */}
+          {/* Action Bar (Shop Now + Order on WhatsApp + Chat with us) */}
           <div className="mt-7 max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/products"
