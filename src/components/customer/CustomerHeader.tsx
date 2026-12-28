@@ -63,7 +63,7 @@ export default function CustomerHeader() {
                 href="/products"
                 className="px-3 py-1.5 text-xs sm:text-sm font-semibold text-stone-700 hover:text-[#c96a18] hover:bg-amber-50 rounded-full transition-all"
               >
-                {lang === 'en' ? 'Nattu Sakkarai' : 'நாட்டு சர்க்கரை'}
+                {lang === 'en' ? 'Shop' : 'கடை'}
               </Link>
               <Link
                 href="/track"
@@ -150,7 +150,7 @@ export default function CustomerHeader() {
                 {t('home')}
               </Link>
               <Link href="/products" onClick={() => setMenuOpen(false)} className="px-4 py-2.5 text-sm font-semibold text-stone-800 hover:text-[#c96a18] hover:bg-amber-50 rounded-xl transition-all">
-                {lang === 'en' ? 'Nattu Sakkarai' : 'நாட்டு சர்க்கரை'}
+                {lang === 'en' ? 'Shop' : 'கடை'}
               </Link>
               <Link href="/track" onClick={() => setMenuOpen(false)} className="px-4 py-2.5 text-sm font-semibold text-stone-800 hover:text-[#c96a18] hover:bg-amber-50 rounded-xl transition-all">
                 {t('trackOrder')}
