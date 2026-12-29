@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
 import { useCart } from '@/context/CartContext'
 import { useToast } from '@/components/ui/Toast'
@@ -27,6 +28,21 @@ interface Category {
   nameEn: string
   nameTa: string
   slug: string
+}
+
+const FALLBACK_IMAGE = '/images/nattu-sakkarai-hero.jpg'
+
+function resolveProductImage(imagesJson: string): string {
+  try {
+    const parsed = JSON.parse(imagesJson || '[]')
+    const first = Array.isArray(parsed) ? parsed[0] : ''
+    if (!first || first === '/images/jaggery-1.jpg' || first === '/images/jaggery-2.jpg' || first === '/images/placeholder.jpg') {
+      return FALLBACK_IMAGE
+    }
+    return first
+  } catch {
+    return FALLBACK_IMAGE
+  }
 }
 
 export default function ProductsPage() {
@@ -69,77 +85,27 @@ export default function ProductsPage() {
       variantNameEn: v.nameEn,
       variantNameTa: v.nameTa,
       price: v.price,
-      image: JSON.parse(p.images || '[]')[0] || '/images/placeholder.jpg',
+      image: resolveProductImage(p.images),
       maxStock: v.stock,
     })
     showToast(lang === 'en' ? 'Added to cart!' : 'கூடையில் சேர்க்கப்பட்டது!')
   }
 
-  // Flatten product variants into shop cards when there is a single product (e.g., Nattu Sakkarai 250g / 500g / 1kg)
+  // Flatten product variants into shop cards (e.g., Nattu Sakarai 250g / 500g / 1 Kg)
   const variantCards = products.flatMap(p =>
     p.variants.map((v, idx) => ({ product: p, variant: v, idx }))
   )
 
   return (
-    <section
-      className="relative min-h-[calc(100vh-80px)] overflow-hidden text-amber-50"
-      style={{
-        background: 'linear-gradient(180deg, #120f0d 0%, #191411 72%, #d97a28 100%)',
-      }}
-    >
-      {/* Bottom Orange Horizon + Tree-line Silhouettes */}
-      <svg
-        className="absolute bottom-0 left-0 w-full h-32 sm:h-44 pointer-events-none"
-        preserveAspectRatio="none"
-        viewBox="0 0 1200 180"
-      >
-        <path d="M0,125 Q300,105 600,122 T1200,115 L1200,180 L0,180 Z" fill="#df802c" opacity="0.92" />
-        <g fill="#df802c" opacity="0.92">
-          <circle cx="55" cy="116" r="18" /><circle cx="75" cy="120" r="14" />
-          <circle cx="135" cy="112" r="20" /><circle cx="158" cy="118" r="13" />
-          <circle cx="220" cy="114" r="16" /><circle cx="242" cy="116" r="18" />
-          <circle cx="310" cy="110" r="19" /><circle cx="332" cy="116" r="14" />
-          <circle cx="400" cy="114" r="17" /><circle cx="425" cy="118" r="15" />
-          <circle cx="495" cy="112" r="20" /><circle cx="520" cy="118" r="14" />
-          <circle cx="670" cy="114" r="18" /><circle cx="695" cy="118" r="15" />
-          <circle cx="765" cy="110" r="20" /><circle cx="790" cy="116" r="14" />
-          <circle cx="860" cy="113" r="17" /><circle cx="885" cy="117" r="15" />
-          <circle cx="955" cy="110" r="19" /><circle cx="980" cy="116" r="14" />
-          <circle cx="1050" cy="112" r="18" /><circle cx="1075" cy="117" r="14" />
-          <circle cx="1145" cy="111" r="19" />
-        </g>
-      </svg>
-
-      {/* Left Panai Maram (Palmyra Tree Silhouette) */}
-      <svg className="absolute bottom-6 -left-10 sm:left-2 w-44 sm:w-60 h-60 sm:h-76 pointer-events-none opacity-90" viewBox="0 0 200 260">
-        <path d="M94,250 Q98,165 102,95 L110,95 Q106,165 108,250 Z" fill="#df802c" />
-        <g fill="#df802c" transform="translate(105,88)">
-          <path d="M0,0 L-58,-18 L-48,-5 L-64,6 L-36,8 L-52,24 L-18,14 L-26,34 L-4,16 L0,0 Z" />
-          <path d="M0,0 L-42,-44 L-24,-34 L-28,-56 L-10,-36 L0,-60 L12,-36 L28,-54 L24,-32 L46,-42 L0,0 Z" />
-          <path d="M0,0 L56,-20 L46,-6 L64,5 L36,9 L54,24 L20,15 L28,34 L5,16 L0,0 Z" />
-        </g>
-      </svg>
-
-      {/* Right Panai Maram (Palmyra Tree Silhouette) */}
-      <svg className="absolute bottom-8 -right-8 sm:right-8 w-44 sm:w-60 h-64 sm:h-80 pointer-events-none opacity-85" viewBox="0 0 200 260">
-        <path d="M95,250 Q90,165 96,92 L105,92 Q100,165 108,250 Z" fill="#df802c" />
-        <g fill="#df802c" transform="translate(100,85)">
-          <path d="M0,0 L-60,-16 L-48,-4 L-65,8 L-36,10 L-52,26 L-18,15 L-26,35 L-4,16 L0,0 Z" />
-          <path d="M0,0 L-44,-46 L-24,-34 L-28,-58 L-10,-38 L0,-62 L12,-38 L30,-56 L24,-32 L48,-44 L0,0 Z" />
-          <path d="M0,0 L58,-18 L46,-5 L64,7 L36,10 L54,26 L20,16 L28,35 L5,16 L0,0 Z" />
-        </g>
-      </svg>
-
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-20">
+    <section className="min-h-[calc(100vh-80px)] bg-gradient-to-b from-cream-50 to-whgit ite py-10 sm:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="text-center mb-8">
-          <p className="text-xs sm:text-sm font-semibold text-[#e88934] tracking-wide">
-            — ❖ &ldquo;தமிழரின் பாரம்பரியம் நிறைந்த சுவை&rdquo; ❖ —
-          </p>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            {lang === 'en' ? 'Shop' : 'கடை'} — <span className="text-[#e88934]">NATTU SAKKARAI</span>
+        <div className="mb-8">
+          <h1 className="text-3xl sm:text-4xl font-bold text-earth-900">
+            {lang === 'en' ? 'Shop' : 'கடை'} — <span className="text-jaggery-600">MUKIPRODUCTS</span>
           </h1>
-          <p className="mt-2 text-sm text-amber-100/85 max-w-xl mx-auto">
+          <div className="mt-3 w-20 h-1 bg-gradient-to-r from-jaggery-400 to-jaggery-600 rounded-full" />
+          <p className="mt-3 text-sm sm:text-base text-earth-500 max-w-2xl">
             {lang === 'en'
               ? '100% Pure Cane Jaggery Powder — no food additives, no preservatives, slow-cooked in traditional iron pans.'
               : 'உணவு சேர்க்கைகள் மற்றும் ரசாயனம் இல்லாமல், பாரம்பரிய முறையில் சுத்தமாக தயாரிக்கப்படும் 100% இயற்கை நாட்டு சர்க்கரை.'}
@@ -147,21 +113,21 @@ export default function ProductsPage() {
         </div>
 
         {/* Search & Category Filters */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-10">
           <input
             type="text"
             placeholder={t('search')}
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full sm:max-w-xs px-4 py-2.5 rounded-full bg-[#1b1512]/90 border border-[#e0822d]/45 text-amber-50 placeholder-amber-200/50 text-sm focus:outline-none focus:border-[#f2994a]"
+            className="input-field sm:max-w-xs bg-white"
           />
-          <div className="flex gap-2 flex-wrap justify-center">
+          <div className="flex gap-2 flex-wrap">
             <button
               onClick={() => setCategory('')}
-              className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all ${
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                 !category
-                  ? 'bg-[#e0822d] text-stone-950'
-                  : 'bg-[#1b1512]/80 border border-[#e0822d]/40 text-amber-100 hover:border-[#f2994a]'
+                  ? 'bg-jaggery-600 text-white shadow-sm'
+                  : 'bg-white border border-cream-200 text-earth-600 hover:border-jaggery-300'
               }`}
             >
               {lang === 'en' ? 'All' : 'அனைத்தும்'}
@@ -170,10 +136,10 @@ export default function ProductsPage() {
               <button
                 key={c.id}
                 onClick={() => setCategory(c.slug)}
-                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all ${
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   category === c.slug
-                    ? 'bg-[#e0822d] text-stone-950'
-                    : 'bg-[#1b1512]/80 border border-[#e0822d]/40 text-amber-100 hover:border-[#f2994a]'
+                    ? 'bg-jaggery-600 text-white shadow-sm'
+                    : 'bg-white border border-cream-200 text-earth-600 hover:border-jaggery-300'
                 }`}
               >
                 {lang === 'en' ? c.nameEn : c.nameTa}
@@ -184,70 +150,49 @@ export default function ProductsPage() {
 
         {/* Product Cards */}
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-5xl mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map(i => (
-              <div key={i} className="bg-[#1b1512]/90 border border-[#e0822d]/30 rounded-2xl p-5 h-72 animate-pulse" />
+              <div key={i} className="product-card">
+                <div className="h-52 animate-shimmer" />
+                <div className="p-6 space-y-3">
+                  <div className="h-6 w-3/4 animate-shimmer rounded" />
+                  <div className="h-4 w-1/2 animate-shimmer rounded" />
+                  <div className="h-8 w-1/3 animate-shimmer rounded" />
+                </div>
+              </div>
             ))}
           </div>
         ) : variantCards.length === 0 ? (
-          <div className="text-center py-16 bg-[#1b1512]/70 rounded-2xl border border-[#e0822d]/30 max-w-xl mx-auto">
-            <div className="text-5xl mb-3">🔍</div>
-            <p className="text-base text-amber-100/80">{t('noResults')}</p>
+          <div className="text-center py-16 bg-white rounded-2xl border border-cream-200 max-w-xl mx-auto">
+            <div className="text-6xl mb-4">🔍</div>
+            <p className="text-lg text-earth-500">{t('noResults')}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 max-w-5xl mx-auto pt-16 sm:pt-24">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {variantCards.map(({ product, variant, idx }) => {
               const isPopular = idx === 1
+              const imgSrc = resolveProductImage(product.images)
               return (
-                <div key={variant.id} className="relative flex flex-col">
-                  {/* Single Curved & Leaning Full Panai Maram rising behind the center (500g) card: ~25% tucked behind card, ~75% leaves above */}
-                  {isPopular && (
-                    <svg
-                      className="hidden sm:block absolute -top-32 left-1/2 -translate-x-1/2 w-80 h-80 pointer-events-none z-0"
-                      viewBox="0 0 320 340"
-                    >
-                      {/* Curved leaning trunk */}
-                      <path
-                        d="M126,335 C130,265 144,200 166,138 C175,114 184,96 192,86 L201,90 C193,102 184,120 176,144 C155,206 142,268 140,335 Z"
-                        fill="#df802c"
-                      />
-                      {/* Authentic NKC Panai Maram crown: rounded fan clusters with fine spiky palm-frond edges */}
-                      <g fill="#df802c" transform="translate(194,88)">
-                        {/* Central dense crown */}
-                        <circle cx="0" cy="0" r="32" />
-                        {/* Top-left fan cluster */}
-                        <path d="M-8,-12 L-38,-56 L-28,-50 L-34,-66 L-20,-52 L-22,-70 L-10,-52 L-8,-72 L2,-52 L12,-68 L12,-48 L24,-62 L18,-42 L0,-10 Z" />
-                        {/* Top-right fan cluster */}
-                        <path d="M8,-10 L26,-54 L32,-42 L44,-56 L40,-38 L56,-48 L46,-30 L64,-36 L50,-18 L68,-18 L48,-4 L12,4 Z" />
-                        {/* Mid-left horizontal cluster */}
-                        <path d="M-12,-4 L-54,-26 L-44,-14 L-66,-20 L-48,-6 L-70,-6 L-50,4 L-68,14 L-44,12 L-56,24 L-14,10 Z" />
-                        {/* Bottom-left wide drooping cluster */}
-                        <path d="M-10,6 L-58,18 L-44,24 L-66,34 L-42,34 L-60,48 L-34,42 L-48,58 L-24,46 L-30,64 L-12,46 L-12,64 L0,40 L4,14 Z" />
-                        {/* Mid-right cluster */}
-                        <path d="M14,0 L56,-6 L46,4 L68,6 L48,14 L66,22 L42,22 L56,34 L32,28 L12,14 Z" />
-                        {/* Bottom-right drooping cluster */}
-                        <path d="M8,12 L48,28 L36,34 L54,46 L30,44 L44,60 L20,50 L28,66 L10,48 L8,64 L0,38 Z" />
-                        {/* Small dark sky-gaps inside the crown (like the NKC mural) */}
-                        <polygon points="-24,-22 -14,-18 -20,-12" fill="#14100d" />
-                        <polygon points="18,-28 28,-22 20,-18" fill="#14100d" />
-                        <polygon points="10,-6 24,-4 14,2" fill="#14100d" />
-                        <polygon points="-14,18 -4,24 -12,28" fill="#14100d" />
-                        <polygon points="14,16 24,20 16,26" fill="#14100d" />
-                      </g>
-                    </svg>
-                  )}
-                  <div
-                    className={`relative z-10 flex-1 bg-[#1b1512] rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xl transition-transform hover:-translate-y-1 ${
-                      isPopular ? 'border-2 border-[#f2994a]' : 'border border-[#e0822d]/45'
-                    }`}
-                  >
+                <div
+                  key={variant.id}
+                  className={`product-card group overflow-hidden flex flex-col justify-between bg-white ${
+                    isPopular ? 'ring-2 ring-jaggery-400' : ''
+                  }`}
+                >
                   <div>
-                    <div className="flex items-center justify-between mb-3">
+                    <Link href={`/products/${product.slug}`} className="block relative h-52 bg-jaggery-950 overflow-hidden">
+                      <Image
+                        src={imgSrc}
+                        alt={`${lang === 'en' ? product.nameEn : product.nameTa} — ${lang === 'en' ? variant.nameEn : variant.nameTa}`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                        className={`absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
                           isPopular
-                            ? 'bg-[#e0822d] text-stone-950'
-                            : 'bg-[#e0822d]/20 text-[#f7a44c]'
+                            ? 'bg-jaggery-600 text-white'
+                            : 'bg-white/95 text-jaggery-700'
                         }`}
                       >
                         {isPopular
@@ -256,41 +201,46 @@ export default function ProductsPage() {
                           ? lang === 'en' ? 'Free Delivery' : 'இலவச டெலிவரி'
                           : lang === 'en' ? '100% Pure' : '100% சுத்தம்'}
                       </span>
-                      <span className="text-xs text-amber-200/75 font-medium">
-                        {variant.stock > 0 ? (lang === 'en' ? 'In Stock' : 'கையிருப்பில்') : t('outOfStock')}
+                      <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-earth-950/80 text-amber-100 text-xs font-bold">
+                        {lang === 'en' ? variant.nameEn : variant.nameTa}
                       </span>
-                    </div>
-
-                    <Link href={`/products/${product.slug}`}>
-                      <div className="h-28 rounded-xl bg-gradient-to-br from-[#2e1f16] to-[#140f0c] flex flex-col items-center justify-center border border-[#e0822d]/30 mb-3">
-                        <span className="text-4xl">{idx % 3 === 0 ? '🍯' : idx % 3 === 1 ? '🌾' : '📦'}</span>
-                        <span className="text-xs font-bold tracking-wider text-[#f7a44c] mt-1.5 uppercase">
-                          {lang === 'en' ? variant.nameEn : variant.nameTa}
-                        </span>
-                      </div>
-                      <h3 className="font-bold text-base text-white hover:text-[#f7a44c] transition-colors">
-                        {lang === 'en' ? product.nameEn : product.nameTa} — {lang === 'en' ? variant.nameEn : variant.nameTa}
-                      </h3>
                     </Link>
 
-                    <p className="text-xs text-amber-100/75 mt-1 line-clamp-2">
-                      {lang === 'en' ? product.descriptionEn : product.descriptionTa}
-                    </p>
+                    <div className="p-6 pb-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-jaggery-600 bg-jaggery-50 px-2.5 py-1 rounded-full">
+                          {lang === 'en' ? product.category.nameEn : product.category.nameTa}
+                        </span>
+                        <span className={`text-xs font-semibold ${variant.stock > 0 ? 'text-cane-600' : 'text-red-500'}`}>
+                          {variant.stock > 0 ? (lang === 'en' ? 'In Stock' : 'கையிருப்பில்') : t('outOfStock')}
+                        </span>
+                      </div>
+
+                      <Link href={`/products/${product.slug}`}>
+                        <h3 className="mt-3 text-xl font-bold text-earth-900 hover:text-jaggery-600 transition-colors">
+                          {lang === 'en' ? product.nameEn : product.nameTa} — {lang === 'en' ? variant.nameEn : variant.nameTa}
+                        </h3>
+                      </Link>
+                      <p className="mt-2 text-sm text-earth-500 line-clamp-2">
+                        {lang === 'en' ? product.descriptionEn : product.descriptionTa}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between pt-3 border-t border-[#e0822d]/25">
-                    <span className="font-extrabold text-[#f7a44c] text-lg">{formatPrice(variant.price)}</span>
+                  <div className="px-6 pb-6 pt-2 flex items-center justify-between">
+                    <p className="text-2xl font-bold text-jaggery-600">
+                      {formatPrice(variant.price)}
+                    </p>
                     {variant.stock > 0 ? (
                       <button
                         onClick={() => handleAddVariant(product, variant)}
-                        className="px-4 py-1.5 rounded-full bg-[#e0822d] hover:bg-[#f0933b] text-stone-950 font-extrabold text-xs transition-all shadow-md"
+                        className="btn-primary text-sm px-4 py-2"
                       >
-                        + {t('addToCart')}
+                        {t('addToCart')}
                       </button>
                     ) : (
-                      <span className="text-xs text-red-400 font-semibold">{t('outOfStock')}</span>
+                      <span className="text-sm text-red-500 font-medium">{t('outOfStock')}</span>
                     )}
-                  </div>
                   </div>
                 </div>
               )

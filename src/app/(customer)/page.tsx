@@ -338,30 +338,40 @@ export default function HomePage() {
       </section>
 
       {/* Why Our Products */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-earth-900">{t('whyOurProducts')}</h2>
-            <div className="mt-3 w-20 h-1 bg-gradient-to-r from-jaggery-400 to-jaggery-600 mx-auto rounded-full" />
+      <section className="min-h-[90vh] flex items-center py-16 sm:py-24">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12 sm:mb-16">
+            <h2 className="text-3xl sm:text-5xl font-bold text-earth-900">{t('whyOurProducts')}</h2>
+            <div className="mt-4 w-24 h-1 bg-gradient-to-r from-jaggery-400 to-jaggery-600 mx-auto rounded-full" />
+            <p className="mt-4 text-sm sm:text-base text-earth-500 max-w-2xl mx-auto">
+              {lang === 'en'
+                ? 'Crafted in small farm batches with zero chemicals, preserving authentic Tamil Nadu tradition in every spoon.'
+                : 'ரசாயனங்கள் எதுவும் இன்றி, பாரம்பரிய முறையில் சிறிய அளவில் தயாரிக்கப்படும் தூய நாட்டு சர்க்கரை.'}
+            </p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {[
               { icon: '🌿', key: 'natural' },
               { icon: '🤲', key: 'handcrafted' },
               { icon: '🌾', key: 'farmFresh' },
               { icon: '🚫', key: 'chemicalFree' },
             ].map((item, i) => (
-              <div key={i} className="product-card p-6 text-center" style={{ animationDelay: `${i * 100}ms` }}>
-                <div className="text-5xl mb-4">{item.icon}</div>
-                <h3 className="text-lg font-bold text-earth-900 mb-2">{t(item.key)}</h3>
-                <p className="text-sm text-earth-500 leading-relaxed">{t(`${item.key}Desc`)}</p>
+              <div key={i} className="product-card p-8 sm:p-10 text-center" style={{ animationDelay: `${i * 100}ms` }}>
+                <div className="text-6xl mb-5">{item.icon}</div>
+                <h3 className="text-xl font-bold text-earth-900 mb-3">{t(item.key)}</h3>
+                <p className="text-sm sm:text-base text-earth-500 leading-relaxed">{t(`${item.key}Desc`)}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
+
+{/* Add this coding for adding new products
+
+
+
+      {/* Featured Products }
       <section className="py-16 sm:py-24 bg-gradient-to-b from-cream-50 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between mb-12">
@@ -453,10 +463,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
+*/}
       {/* How It's Made - Jaggery Timeline */}
-      <section className="py-16 sm:py-24 bg-[#14110f] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="min-h-[90vh] flex items-center py-16 sm:py-24 bg-[#14110f] text-white">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-[#f7a44c]">{t('howItsMade')}</h2>
             <p className="mt-3 text-amber-100/75 max-w-2xl mx-auto">
@@ -488,8 +498,8 @@ export default function HomePage() {
       </section>
 
       {/* Brand Story */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="min-h-[90vh] flex items-center py-16 sm:py-24">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl sm:text-4xl font-bold text-earth-900 mb-6">{t('brandStory')}</h2>
@@ -532,8 +542,8 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 sm:py-24 bg-gradient-to-b from-cream-50 to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="min-h-[90vh] flex items-center py-16 sm:py-24 bg-gradient-to-b from-cream-50 to-white">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-earth-900">{t('testimonials')}</h2>
             <div className="mt-3 w-20 h-1 bg-gradient-to-r from-jaggery-400 to-jaggery-600 mx-auto rounded-full" />
